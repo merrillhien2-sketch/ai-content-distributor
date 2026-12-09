@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 多平台分发工具</title>
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>AI 多平台分发工具</h1>
+    <p class="intro">输入一个热点标题和三个关键词，一次生成 6 个平台的可发布文案预览。</p>
+    <p id="mode" class="mode">正在检测服务状态</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <label class="field">
+        <span>热点标题</span>
+        <input id="topic" type="text" maxlength="80" placeholder="例如：AI 眼镜进入量产">
+      </label>
+
+      <div class="field">
+        <span>三个关键词</span>
+        <div class="keyword-row">
+          <input id="kw1" type="text" maxlength="20" placeholder="关键词 1">
+          <input id="kw2" type="text" maxlength="20" placeholder="关键词 2">
+          <input id="kw3" type="text" maxlength="20" placeholder="关键词 3">
+        </div>
+      </div>
+
+      <fieldset class="field platforms">
+        <legend>选择平台</legend>
+        <div id="platform-picker" class="platform-picker"></div>
+      </fieldset>
+
+      <button id="generate" type="button">生成预览</button>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section id="results" class="results" aria-live="polite"></section>
+  </main>
+
+  <script src="static/platforms.data.js"></script>
+  <script src="static/app.js"></script>
+</body>
+</html>
